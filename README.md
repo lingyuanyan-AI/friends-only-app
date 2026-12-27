@@ -2,7 +2,7 @@
 
 An iPhone app that opens Instagram's website with friends' posts, stories and messages, and without Reels, Explore or suggested posts.
 
-It hasn't been built or run on an iPhone yet. The filter has only been tested on a mock-up of Instagram's site.
+It builds, but it hasn't been run on an iPhone yet. The filter has only been tested on a mock-up of Instagram's site.
 
 There are two versions:
 
@@ -15,7 +15,7 @@ There are two versions:
 
 1. Create a public GitHub repository and upload everything in this folder, including the `.github` folder. Builds are free for public repositories.
 2. Open the Actions tab. When "Build iPhone app" finishes, download `FriendsOnly` and unzip it to get `FriendsOnly.ipa`.
-3. Install Sideloadly on Windows, plug in your iPhone, and install the `.ipa` with your Apple Account. A spare account is safer than your main one.
+3. Install Sideloadly on Windows, along with iTunes and iCloud from Apple's website (not the Microsoft Store). Plug in your iPhone, and install the `.ipa` with your Apple Account. A spare account is safer than your main one.
 4. On the iPhone, turn on Developer Mode in Settings > Privacy & Security, then trust your account in Settings > General > VPN & Device Management.
 
 Apps installed this way stop opening after 7 days. Install again to renew.
