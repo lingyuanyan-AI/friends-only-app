@@ -8,15 +8,18 @@ permissions:
   contents: read
 
 jobs:
-  # Makes the file you install with Sideloadly. No Apple account needed here.
-  free-version:
-    runs-on: macos-26
-    timeout-minutes: 30
+  build:
+    # Intel Macs, because GitHub is short of its newer ones.
+    runs-on: macos-26-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: xcodebuild -version
       - run: brew install xcodegen
       - run: xcodegen generate
-      - name: Build
+
+      # Makes the file you install with Sideloadly. No Apple account needed here.
+      - name: Build the free version
         run: >
           xcodebuild build -project FriendsOnly.xcodeproj -scheme FriendsOnly
           -configuration Release -destination 'generic/platform=iOS'
@@ -33,16 +36,9 @@ jobs:
           path: FriendsOnly.ipa
           if-no-files-found: error
 
-  # Only checks that the Screen Time version compiles.
-  lock-version-check:
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: brew install xcodegen
-      - run: xcodegen generate
-      - name: Build
+      - name: Check that the Screen Time version compiles
+        if: ${{ !cancelled() }}
         run: >
           xcodebuild build -project FriendsOnly.xcodeproj -scheme FriendsOnlyLock
           -configuration Release -destination 'generic/platform=iOS'
-          -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+          -derivedDataPath build-lock CODE_SIGNING_ALLOWED=NO
