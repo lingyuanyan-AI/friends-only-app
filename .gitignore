@@ -1,0 +1,5 @@
+FriendsOnly.xcodeproj/
+Generated/
+build/
+Payload/
+*.ipa

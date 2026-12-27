@@ -1,0 +1,48 @@
+name: Build iPhone app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Makes the file you install with Sideloadly. No Apple account needed here.
+  free-version:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build
+        run: >
+          xcodebuild build -project FriendsOnly.xcodeproj -scheme FriendsOnly
+          -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/FriendsOnly.app Payload/
+          test -f Payload/FriendsOnly.app/filter.js
+          zip -qry FriendsOnly.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FriendsOnly
+          path: FriendsOnly.ipa
+          if-no-files-found: error
+
+  # Only checks that the Screen Time version compiles.
+  lock-version-check:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build
+        run: >
+          xcodebuild build -project FriendsOnly.xcodeproj -scheme FriendsOnlyLock
+          -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO
